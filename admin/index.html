@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>ผู้ดูแลระบบ · River Report</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script type="module" src="/js/admin.js"></script>
+  </head>
+  <body class="admin-page">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="หน้าแรก River Report">
+        <svg class="brand-wave" viewBox="0 0 36 36" aria-hidden="true"><path d="M4 13c4.6 0 4.6-4 9.2-4s4.6 4 9.2 4 4.6-4 9.2-4M4 21c4.6 0 4.6-4 9.2-4s4.6 4 9.2 4 4.6-4 9.2-4M4 29c4.6 0 4.6-4 9.2-4s4.6 4 9.2 4 4.6-4 9.2-4" /></svg>
+        <span>RIVER REPORT</span>
+      </a>
+      <nav aria-label="เมนูผู้ดูแลระบบ">
+        <a href="/">หน้าแจ้งรายงาน</a>
+        <button id="logout-button" class="button button-secondary button-small" type="button" hidden>ออกจากระบบ</button>
+      </nav>
+    </header>
+
+    <main class="page-shell admin-shell">
+        <section id="login-panel" class="panel auth-panel" aria-labelledby="login-title" hidden>
+        <p class="eyebrow">สำหรับผู้ดูแลระบบ</p>
+        <h1 id="login-title">เข้าสู่ระบบ</h1>
+        <p class="muted">ใช้บัญชีผู้ดูแลระบบที่ได้รับอนุญาต</p>
+        <div id="login-message" class="message" role="status" aria-live="polite" hidden></div>
+        <form id="login-form" class="stack-form">
+          <div class="field">
+            <label for="email">อีเมล</label>
+            <input id="email" name="email" type="email" autocomplete="username" required />
+          </div>
+          <div class="field">
+            <label for="password">รหัสผ่าน</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required />
+          </div>
+          <button class="button button-primary" type="submit">
+            <span class="button-label">เข้าสู่ระบบ</span>
+            <span class="button-spinner" aria-hidden="true" hidden></span>
+          </button>
+        </form>
+      </section>
+
+      <section id="admin-loading" class="panel loading-panel" role="status">
+        <span class="button-spinner" aria-hidden="true"></span>
+        <p>กำลังตรวจสอบสิทธิ์ผู้ดูแลระบบ...</p>
+      </section>
+
+      <section id="dashboard" hidden aria-labelledby="dashboard-title">
+        <div class="dashboard-heading">
+          <div>
+            <p class="eyebrow">จัดการรายงาน</p>
+            <h1 id="dashboard-title">แดชบอร์ดรายงาน</h1>
+            <p class="muted">จะแสดงข้อมูลเมื่อฐานข้อมูลยืนยันสิทธิ์ผู้ดูแลระบบแล้ว</p>
+          </div>
+          <button id="refresh-button" class="button button-secondary" type="button">โหลดรายงานอีกครั้ง</button>
+        </div>
+        <div id="dashboard-message" class="message" role="status" aria-live="polite" hidden></div>
+
+        <section class="stats-grid" aria-label="สถิติรายงาน">
+          <article class="stat-card"><span>รายงานทั้งหมด</span><strong id="total-count">-</strong></article>
+          <article class="stat-card"><span>รอดำเนินการ</span><strong id="pending-count">-</strong></article>
+          <article class="stat-card"><span>กำลังดำเนินการ</span><strong id="progress-count">-</strong></article>
+          <article class="stat-card"><span>ดำเนินการเสร็จสิ้น</span><strong id="completed-count">-</strong></article>
+        </section>
+
+        <section class="panel reports-panel" aria-labelledby="reports-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">ข้อมูลสำหรับผู้ดูแลระบบ</p>
+              <h2 id="reports-title">รายการรายงาน</h2>
+            </div>
+          </div>
+          <div class="report-filters" role="search" aria-label="ค้นหาและกรองรายงาน">
+            <div class="field filter-search">
+              <label for="report-search">ค้นหารายงาน</label>
+              <input id="report-search" type="search" autocomplete="off" placeholder="ชื่อ เบอร์โทร สถานที่ หรือรายละเอียด" />
+            </div>
+            <div class="field filter-status">
+              <label for="status-filter">สถานะ</label>
+              <select id="status-filter">
+                <option value="all">ทุกสถานะ</option>
+                <option value="pending">รอดำเนินการ</option>
+                <option value="in_progress">กำลังดำเนินการ</option>
+                <option value="completed">เสร็จสิ้น</option>
+              </select>
+            </div>
+            <button id="clear-filters" class="button button-secondary filter-clear" type="button">ล้างตัวกรอง</button>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr><th scope="col">ผู้แจ้ง</th><th scope="col">สถานที่</th><th scope="col">วันที่แจ้ง</th><th scope="col">สถานะ</th><th scope="col"><span class="visually-hidden">การดำเนินการ</span></th></tr>
+              </thead>
+              <tbody id="reports-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="report-dialog" class="detail-dialog" aria-labelledby="detail-title">
+      <div class="dialog-heading">
+        <h2 id="detail-title">รายละเอียดรายงาน</h2>
+        <button id="close-dialog" class="icon-button" type="button" aria-label="ปิดรายละเอียดรายงาน">×</button>
+      </div>
+      <dl id="detail-list" class="detail-list"></dl>
+    </dialog>
+  </body>
+</html>

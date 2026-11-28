@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="แจ้งจุดขยะในแม่น้ำและคลองกับ River Report" />
+    <meta name="theme-color" content="#171721" />
+    <title>ส่งรายงาน · River Report</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script type="module" src="/js/main.js"></script>
+  </head>
+  <body class="report-page">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="หน้าแรก River Report">
+        <svg class="brand-wave" viewBox="0 0 36 36" aria-hidden="true"><path d="M4 13c4.6 0 4.6-4 9.2-4s4.6 4 9.2 4 4.6-4 9.2-4M4 21c4.6 0 4.6-4 9.2-4s4.6 4 9.2 4 4.6-4 9.2-4M4 29c4.6 0 4.6-4 9.2-4s4.6 4 9.2 4 4.6-4 9.2-4" /></svg>
+        <span>RIVER REPORT</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/#about">เกี่ยวกับโครงการ</a>
+        <a href="/admin/">เข้าสู่ระบบ Admin</a>
+      </nav>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">RIVER REPORT / ส่งรายงาน</p>
+        <h1 id="page-title">แจ้งจุดขยะ</h1>
+        <p>แจ้งตำแหน่งที่พบขยะในแม่น้ำหรือคลอง พร้อมข้อมูลที่ช่วยให้ทีมงานตรวจสอบได้</p>
+      </section>
+
+      <section class="panel form-panel" aria-labelledby="form-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">รายงานใหม่</p>
+            <h2 id="form-title">รายละเอียดรายงาน</h2>
+          </div>
+          <p class="required-note"><span aria-hidden="true">*</span> จำเป็นต้องกรอก</p>
+        </div>
+
+        <div id="form-message" class="message" role="status" aria-live="polite" hidden></div>
+        <form id="report-form" novalidate>
+          <div class="field-grid">
+            <div class="field">
+              <label for="first-name">ชื่อ <span aria-hidden="true">*</span></label>
+              <input id="first-name" name="first_name" autocomplete="given-name" required />
+            </div>
+            <div class="field">
+              <label for="last-name">นามสกุล <span aria-hidden="true">*</span></label>
+              <input id="last-name" name="last_name" autocomplete="family-name" required />
+            </div>
+            <div class="field">
+              <label for="phone">เบอร์โทรศัพท์ <span aria-hidden="true">*</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required />
+            </div>
+            <div class="field">
+              <label for="location">สถานที่ <span aria-hidden="true">*</span></label>
+              <input id="location" name="location" autocomplete="street-address" required />
+            </div>
+            <div class="field field-wide">
+              <label for="map-url">ลิงก์ Google Maps <span class="optional">(ไม่บังคับ)</span></label>
+              <input id="map-url" name="map_url" type="url" inputmode="url" placeholder="https://..." />
+              <small>วางลิงก์แผนที่ของตำแหน่งที่พบ</small>
+            </div>
+            <div class="field field-wide">
+              <label for="description">รายละเอียดเพิ่มเติม <span class="optional">(ไม่บังคับ)</span></label>
+              <textarea id="description" name="description" rows="5"></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <p class="privacy-note">ข้อมูลรายงานจะแสดงให้ผู้ดูแลระบบที่ได้รับอนุญาตเท่านั้น</p>
+            <button class="button button-primary" type="submit">
+              <span class="button-label">ส่งรายงาน</span>
+              <span class="button-spinner" aria-hidden="true" hidden></span>
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer"><span>RIVER REPORT</span><a href="/">กลับหน้าแรก</a></footer>
+  </body>
+</html>

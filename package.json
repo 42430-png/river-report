@@ -1,0 +1,21 @@
+{
+  "name": "river-report",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --configLoader runner",
+    "build": "vite build --configLoader runner",
+    "preview": "vite preview --configLoader runner",
+    "test:supabase": "node scripts/test-supabase.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.99.0"
+  },
+  "devDependencies": {
+    "vite": "^7.3.1"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}
