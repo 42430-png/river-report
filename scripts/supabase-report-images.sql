@@ -1,5 +1,6 @@
 -- Run once in the Supabase SQL Editor to enable private report photo uploads.
 alter table public.reports add column if not exists photo_path text;
+grant insert on table public.reports to anon;
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('report-images', 'report-images', false, 5242880, array['image/jpeg', 'image/png', 'image/webp'])
