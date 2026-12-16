@@ -26,24 +26,35 @@
 
     <main class="page-shell admin-shell">
         <section id="login-panel" class="panel auth-panel" aria-labelledby="login-title" hidden>
-        <p class="eyebrow">สำหรับผู้ดูแลระบบ</p>
-        <h1 id="login-title">เข้าสู่ระบบ</h1>
-        <p class="muted">ใช้บัญชีผู้ดูแลระบบที่ได้รับอนุญาต</p>
-        <div id="login-message" class="message" role="status" aria-live="polite" hidden></div>
-        <form id="login-form" class="stack-form">
-          <div class="field">
-            <label for="email">อีเมล</label>
-            <input id="email" name="email" type="email" autocomplete="username" required />
-          </div>
-          <div class="field">
-            <label for="password">รหัสผ่าน</label>
-            <input id="password" name="password" type="password" autocomplete="current-password" required />
-          </div>
-          <button class="button button-primary" type="submit">
-            <span class="button-label">เข้าสู่ระบบ</span>
-            <span class="button-spinner" aria-hidden="true" hidden></span>
-          </button>
-        </form>
+        <div class="auth-aside" aria-hidden="true">
+          <span class="auth-brand-mark"><svg viewBox="0 0 36 36"><path d="M4 13c4.6 0 4.6-4 9.2-4s4.6 4 9.2 4 4.6-4 9.2-4M4 21c4.6 0 4.6-4 9.2-4s4.6 4 9.2 4 4.6-4 9.2-4M4 29c4.6 0 4.6-4 9.2-4s4.6 4 9.2 4 4.6-4 9.2-4" /></svg> RIVER REPORT</span>
+          <span class="auth-japanese">水の便り · MIZU NO TAYORI</span>
+          <h2>ดูแลสายน้ำ<br />เริ่มต้นจากทุกคน</h2>
+          <p>พื้นที่สำหรับทีมงานติดตามและดูแลรายงานจากชุมชน</p>
+          <svg class="auth-wave-art" viewBox="0 0 520 220" preserveAspectRatio="none"><path d="M0 64C90 8 148 28 226 94S375 174 520 48V220H0Z"/><path d="M0 120C105 52 173 70 258 132S407 204 520 104V220H0Z"/><path d="M0 166C110 114 194 125 282 174S424 220 520 154V220H0Z"/></svg>
+          <span class="auth-aside-note">COMMUNITY RIVER CARE · THAILAND</span>
+        </div>
+        <div class="auth-content">
+          <p class="eyebrow">พื้นที่สำหรับผู้ดูแลระบบ</p>
+          <h1 id="login-title">ยินดีต้อนรับกลับมา</h1>
+          <p class="muted">เข้าสู่ระบบเพื่อจัดการรายงาน</p>
+          <div id="login-message" class="message" role="status" aria-live="polite" hidden></div>
+          <form id="login-form" class="stack-form">
+            <div class="field">
+              <label for="email">อีเมล</label>
+              <input id="email" name="email" type="email" autocomplete="username" placeholder="name@example.com" required />
+            </div>
+            <div class="field">
+              <label for="password">รหัสผ่าน</label>
+              <input id="password" name="password" type="password" autocomplete="current-password" placeholder="กรอกรหัสผ่าน" required />
+            </div>
+            <button class="button button-primary" type="submit">
+              <span class="button-label">เข้าสู่ระบบ</span>
+              <span class="button-spinner" aria-hidden="true" hidden></span>
+            </button>
+          </form>
+          <p class="auth-footnote">สงวนสิทธิ์สำหรับผู้ดูแลระบบที่ได้รับอนุญาต</p>
+        </div>
       </section>
 
       <section id="admin-loading" class="panel loading-panel" role="status">
