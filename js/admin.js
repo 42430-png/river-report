@@ -65,10 +65,29 @@ function formatDate(value) {
 }
 
 function updateStatistics() {
-  document.querySelector('#total-count').textContent = String(reports.length);
-  document.querySelector('#pending-count').textContent = String(reports.filter((report) => report.status === 'pending').length);
-  document.querySelector('#progress-count').textContent = String(reports.filter((report) => report.status === 'in_progress').length);
-  document.querySelector('#completed-count').textContent = String(reports.filter((report) => report.status === 'completed').length);
+  const counts = {
+    pending: reports.filter((report) => report.status === 'pending').length,
+    in_progress: reports.filter((report) => report.status === 'in_progress').length,
+    completed: reports.filter((report) => report.status === 'completed').length,
+  };
+  const total = reports.length;
+  document.querySelector('#total-count').textContent = String(total);
+  document.querySelector('#pending-count').textContent = String(counts.pending);
+  document.querySelector('#progress-count').textContent = String(counts.in_progress);
+  document.querySelector('#completed-count').textContent = String(counts.completed);
+  document.querySelector('#chart-total').textContent = String(total);
+  document.querySelector('#chart-pending-count').textContent = String(counts.pending);
+  document.querySelector('#chart-progress-count').textContent = String(counts.in_progress);
+  document.querySelector('#chart-completed-count').textContent = String(counts.completed);
+
+  const pendingShare = total ? counts.pending / total * 100 : 0;
+  const progressShare = total ? counts.in_progress / total * 100 : 0;
+  const completedShare = total ? counts.completed / total * 100 : 0;
+  const chart = document.querySelector('#status-chart');
+  chart.style.setProperty('--pending-share', `${pendingShare}%`);
+  chart.style.setProperty('--progress-share', `${progressShare}%`);
+  chart.style.setProperty('--completed-share', `${completedShare}%`);
+  chart.setAttribute('aria-label', `รายงานทั้งหมด ${total} รายการ: ยังไม่ดำเนินการ ${counts.pending} รายการ, กำลังดำเนินการ ${counts.in_progress} รายการ, ดำเนินการไปแล้ว ${counts.completed} รายการ`);
 }
 
 function createStatusSelect(report) {

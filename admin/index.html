@@ -65,6 +65,25 @@
           <article class="stat-card"><span>ดำเนินการเสร็จสิ้น</span><strong id="completed-count">-</strong></article>
         </section>
 
+        <section class="panel status-chart-panel" aria-labelledby="status-chart-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">ภาพรวมสถานะ</p>
+              <h2 id="status-chart-title">สัดส่วนการดำเนินการ</h2>
+            </div>
+          </div>
+          <div class="status-chart-layout">
+            <div id="status-chart" class="status-chart" role="img" aria-label="กราฟวงกลมแสดงสัดส่วนรายงานตามสถานะ" style="--pending-share: 0%; --progress-share: 0%; --completed-share: 0%">
+              <div class="status-chart-center"><strong id="chart-total">0</strong><span>รายการ</span></div>
+            </div>
+            <ul class="status-chart-legend" aria-label="จำนวนรายงานแยกตามสถานะ">
+              <li><span class="legend-dot legend-pending" aria-hidden="true"></span><span>ยังไม่ดำเนินการ</span><strong id="chart-pending-count">0</strong></li>
+              <li><span class="legend-dot legend-progress" aria-hidden="true"></span><span>กำลังดำเนินการ</span><strong id="chart-progress-count">0</strong></li>
+              <li><span class="legend-dot legend-completed" aria-hidden="true"></span><span>ดำเนินการไปแล้ว</span><strong id="chart-completed-count">0</strong></li>
+            </ul>
+          </div>
+        </section>
+
         <section class="panel reports-panel" aria-labelledby="reports-title">
           <div class="panel-heading">
             <div>
