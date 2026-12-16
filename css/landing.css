@@ -31,7 +31,7 @@
 .hero-inner { position: relative; z-index: 1; padding-top: 22px; }
 .hero-kicker { margin: 0 0 24px; display: flex; align-items: center; gap: 10px; color: #d4edf4; font-size: 11px; font-weight: 600; letter-spacing: .17em; }
 .hero-kicker span { width: 9px; height: 9px; background: #f2d28a; border: 2px solid rgb(255 255 255 / 65%); border-radius: 50%; }
-.hero h1 { max-width: 850px; margin: 0; color: #fffdf7; font-family: Georgia, "Noto Serif Thai", serif; font-size: clamp(43px, 6.8vw, 78px); font-weight: 500; letter-spacing: -.04em; line-height: 1.08; text-shadow: 0 2px 20px rgb(9 43 61 / 20%); }
+.hero h1 { max-width: 850px; margin: 0; color: #fffdf7; font-family: "Prompt", sans-serif; font-size: clamp(43px, 6.8vw, 78px); font-weight: 500; letter-spacing: -.04em; line-height: 1.08; text-shadow: 0 2px 20px rgb(9 43 61 / 20%); }
 .hero h1 span { color: #c3edf3; }
 .hero-copy { max-width: 580px; margin: 24px 0 0; color: #eff9fb; font-size: 16px; line-height: 1.95; }
 .hero-actions { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
@@ -47,7 +47,7 @@
 .about-section::before, .how-section::before { position: absolute; inset: 0; content: ""; pointer-events: none; opacity: .23; background-image: repeating-linear-gradient(7deg, transparent 0 12px, rgb(89 151 171 / 7%) 12px 13px); }
 .about-grid { position: relative; display: grid; grid-template-columns: minmax(0, .95fr) minmax(340px, 1.05fr); align-items: center; gap: clamp(40px, 8vw, 112px); }
 .section-index { margin: 0 0 18px; color: #4a8ba3; font-size: 10px; font-weight: 700; letter-spacing: .16em; }
-.about-copy h2, .section-heading h2, .closing-inner h2 { margin: 0; color: #173d54; font-family: Georgia, "Noto Serif Thai", serif; font-size: clamp(38px, 5.2vw, 61px); font-weight: 500; letter-spacing: -.04em; line-height: 1.12; }
+.about-copy h2, .section-heading h2, .closing-inner h2 { margin: 0; color: #173d54; font-family: "Prompt", sans-serif; font-size: clamp(38px, 5.2vw, 61px); font-weight: 500; letter-spacing: -.04em; line-height: 1.12; }
 .about-copy h2 span, .section-heading h2 span, .closing-inner h2 span { color: #3789a5; }
 .about-lead { margin: 26px 0 12px; color: #244f66; font-size: 18px; line-height: 1.75; }
 .body-muted { color: #587787; font-size: 14px; line-height: 1.9; }
@@ -72,7 +72,7 @@
 .step-top { display: flex; align-items: center; justify-content: space-between; }
 .step-number { color: #668899; font-size: 11px; font-weight: 700; letter-spacing: .12em; }
 .step-top svg { width: 32px; height: 32px; fill: none; stroke: #3289a5; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
-.step-card h3 { margin: 28px 0 8px; color: #1c4a62; font-family: Georgia, "Noto Serif Thai", serif; font-size: 22px; font-weight: 600; }
+.step-card h3 { margin: 28px 0 8px; color: #1c4a62; font-family: "Prompt", sans-serif; font-size: 22px; font-weight: 600; }
 .step-card p { max-width: 290px; margin: 0 0 22px; color: #587787; font-size: 14px; line-height: 1.85; }
 .step-rule { width: 42px; height: 3px; margin-top: auto; background: #58a9bf; border-radius: 2px; }
 
