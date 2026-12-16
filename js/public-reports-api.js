@@ -9,21 +9,25 @@ export async function submitReport(report) {
     const { error: uploadError } = await supabase.storage
       .from('report-images')
       .upload(photoPath, report.photo, { contentType: report.photo.type, upsert: false });
-    if (uploadError) throw uploadError;
+    if (uploadError) {
+      throw Object.assign(new Error('Photo upload failed.'), { stage: 'photo-upload', cause: uploadError });
+    }
   }
 
-  const { error } = await supabase.from('reports').insert({
+  const payload = {
     first_name: report.first_name,
     last_name: report.last_name,
     phone: report.phone,
     location: report.location,
     map_url: report.map_url,
     description: report.description,
-    photo_path: photoPath,
-  });
+  };
+  if (photoPath) payload.photo_path = photoPath;
+
+  const { error } = await supabase.from('reports').insert(payload);
 
   if (error) {
     if (photoPath) await supabase.storage.from('report-images').remove([photoPath]);
-    throw error;
+    throw Object.assign(new Error('Report save failed.'), { stage: 'report-save', cause: error });
   }
 }

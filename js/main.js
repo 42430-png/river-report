@@ -79,8 +79,17 @@ form.addEventListener('submit', async (event) => {
     photoPreview.hidden = true;
     photoPreview.removeAttribute('src');
     showMessage('ส่งรายงานเรียบร้อยแล้ว ขอบคุณที่ช่วยแจ้งข้อมูล', 'success');
-  } catch {
-    showMessage('ยังส่งรายงานไม่สำเร็จ กรุณาตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง', 'error');
+  } catch (error) {
+    if (error?.stage === 'photo-upload') {
+      console.error('Report photo upload failed:', error.cause);
+      showMessage('อัปโหลดรูปไม่สำเร็จ กรุณาลองใหม่ หรือลองส่งรายงานโดยไม่แนบรูป', 'error');
+    } else if (error?.stage === 'report-save') {
+      console.error('Report database insert failed:', error.cause);
+      showMessage('บันทึกรายงานไม่สำเร็จ กรุณาลองอีกครั้ง หากยังไม่ได้ให้แจ้งผู้ดูแลระบบ', 'error');
+    } else {
+      console.error('Report submission failed:', error);
+      showMessage('ยังส่งรายงานไม่สำเร็จ กรุณาตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง', 'error');
+    }
   } finally {
     isSubmitting = false;
     setSubmitting(false);
