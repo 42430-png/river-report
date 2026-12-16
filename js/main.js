@@ -5,7 +5,12 @@ const message = document.querySelector('#form-message');
 const submitButton = form.querySelector('button[type="submit"]');
 const buttonLabel = submitButton.querySelector('.button-label');
 const buttonSpinner = submitButton.querySelector('.button-spinner');
+const photoInput = document.querySelector('#photo');
+const photoPreview = document.querySelector('#photo-preview');
+const MAX_PHOTO_SIZE = 5 * 1024 * 1024;
+const ALLOWED_PHOTO_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 let isSubmitting = false;
+let photoPreviewUrl = null;
 
 function showMessage(text, type) {
   message.textContent = text;
@@ -29,6 +34,12 @@ form.addEventListener('submit', async (event) => {
 
   if (!form.reportValidity()) return;
 
+  const photo = photoInput.files?.[0] ?? null;
+  if (photo && (!ALLOWED_PHOTO_TYPES.has(photo.type) || photo.size > MAX_PHOTO_SIZE)) {
+    showMessage('กรุณาเลือกรูป JPG, PNG หรือ WebP ที่มีขนาดไม่เกิน 5 MB', 'error');
+    return;
+  }
+
   const values = new FormData(form);
   const mapUrl = String(values.get('map_url') ?? '').trim();
   if (mapUrl) {
@@ -50,6 +61,7 @@ form.addEventListener('submit', async (event) => {
     location: String(values.get('location') ?? '').trim(),
     map_url: mapUrl || null,
     description: String(values.get('description') ?? '').trim() || null,
+    photo,
   };
 
   if (!report.first_name || !report.last_name || !report.phone || !report.location) {
@@ -62,6 +74,10 @@ form.addEventListener('submit', async (event) => {
   try {
     await submitReport(report);
     form.reset();
+    if (photoPreviewUrl) URL.revokeObjectURL(photoPreviewUrl);
+    photoPreviewUrl = null;
+    photoPreview.hidden = true;
+    photoPreview.removeAttribute('src');
     showMessage('ส่งรายงานเรียบร้อยแล้ว ขอบคุณที่ช่วยแจ้งข้อมูล', 'success');
   } catch {
     showMessage('ยังส่งรายงานไม่สำเร็จ กรุณาตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง', 'error');
@@ -69,4 +85,25 @@ form.addEventListener('submit', async (event) => {
     isSubmitting = false;
     setSubmitting(false);
   }
+});
+
+photoInput.addEventListener('change', () => {
+  if (photoPreviewUrl) URL.revokeObjectURL(photoPreviewUrl);
+  photoPreviewUrl = null;
+  const photo = photoInput.files?.[0];
+  if (!photo) {
+    photoPreview.hidden = true;
+    photoPreview.removeAttribute('src');
+    return;
+  }
+  if (!ALLOWED_PHOTO_TYPES.has(photo.type) || photo.size > MAX_PHOTO_SIZE) {
+    photoPreview.hidden = true;
+    photoPreview.removeAttribute('src');
+    showMessage('กรุณาเลือกรูป JPG, PNG หรือ WebP ที่มีขนาดไม่เกิน 5 MB', 'error');
+    photoInput.value = '';
+    return;
+  }
+  photoPreviewUrl = URL.createObjectURL(photo);
+  photoPreview.src = photoPreviewUrl;
+  photoPreview.hidden = false;
 });

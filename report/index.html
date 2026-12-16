@@ -65,6 +65,12 @@
               <label for="description">รายละเอียดเพิ่มเติม <span class="optional">(ไม่บังคับ)</span></label>
               <textarea id="description" name="description" rows="5"></textarea>
             </div>
+            <div class="field field-wide">
+              <label for="photo">รูปภาพ <span class="optional">(ไม่บังคับ, JPG / PNG / WebP ไม่เกิน 5 MB)</span></label>
+              <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" />
+              <small>เลือกรูปจุดที่พบขยะเพื่อช่วยให้ทีมงานตรวจสอบได้</small>
+              <img id="photo-preview" class="photo-preview" alt="ตัวอย่างรูปที่เลือก" hidden />
+            </div>
           </div>
           <div class="form-actions">
             <p class="privacy-note">ข้อมูลรายงานจะแสดงให้ผู้ดูแลระบบที่ได้รับอนุญาตเท่านั้น</p>

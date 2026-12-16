@@ -1,7 +1,7 @@
 import { supabase } from './supabase.js';
 
 const STATUSES = new Set(['pending', 'in_progress', 'completed']);
-const REPORT_FIELDS = 'id,first_name,last_name,phone,location,map_url,description,status,created_at,updated_at';
+const REPORT_FIELDS = 'id,first_name,last_name,phone,location,map_url,description,photo_path,status,created_at,updated_at';
 
 export async function fetchReports() {
   const pageSize = 500;

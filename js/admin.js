@@ -250,7 +250,7 @@ function addDetail(label, value) {
   detailList.append(term, description);
 }
 
-function showDetails(report) {
+async function showDetails(report) {
   detailList.replaceChildren();
   addDetail('ชื่อ', report.first_name);
   addDetail('นามสกุล', report.last_name);
@@ -258,6 +258,24 @@ function showDetails(report) {
   addDetail('สถานที่', report.location);
   addDetail('ลิงก์ Google Maps', report.map_url);
   addDetail('รายละเอียดเพิ่มเติม', report.description);
+  if (report.photo_path) {
+    const term = document.createElement('dt');
+    term.textContent = 'รูปภาพ';
+    const description = document.createElement('dd');
+    description.textContent = 'กำลังโหลดรูปภาพ...';
+    detailList.append(term, description);
+    try {
+      const { data, error } = await supabase.storage.from('report-images').createSignedUrl(report.photo_path, 300);
+      if (error) throw error;
+      const image = document.createElement('img');
+      image.className = 'report-photo';
+      image.src = data.signedUrl;
+      image.alt = 'รูปที่แนบมากับรายงาน';
+      description.replaceChildren(image);
+    } catch {
+      description.textContent = 'เปิดรูปภาพไม่สำเร็จ';
+    }
+  }
   addDetail('สถานะ', STATUSES.find(([value]) => value === report.status)?.[1] ?? report.status);
   addDetail('วันที่แจ้ง', formatDate(report.created_at));
   addDetail('แก้ไขล่าสุด', formatDate(report.updated_at));
